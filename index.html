@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLKTV 电视台 · 1983</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Crect x='4' y='9' width='19' height='14' rx='3' fill='%23e4d8bb'/%3E%3Crect x='6.5' y='11.5' width='14' height='9' fill='%23f0a43c'/%3E%3Ccircle cx='26.5' cy='13' r='1.7' fill='%23c8402c'/%3E%3Crect x='25.2' y='16.5' width='2.6' height='6' rx='1.3' fill='%238b7f6c'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --tv-w: min(680px, 88vw);
+    --wood-hi:#8a5c33;
+    --wood:#5e3a22;
+    --wood-lo:#2f1d10;
+    --panel:#141110;
+    --cream:#e4d8bb;
+    --cream-dim:#8b7f6c;
+    --amber:#f0a43c;
+    --red:#c8402c;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{ height:100%; }
+
+  body{
+    background:#000;
+    color:var(--cream);
+    font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",Georgia,serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(22px,6vh,60px) 4vw;
+    min-height:100svh;
+    overflow-x:hidden;
+  }
+
+  .stage{
+    width:var(--tv-w);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* ===== 天线 ===== */
+  .antenna{
+    position:relative;
+    width:100%;
+    height:clamp(64px,11vw,96px);
+  }
+  .rod{
+    position:absolute;
+    bottom:8px;
+    left:calc(50% - 1.5px);
+    width:3px;
+    height:100%;
+    border-radius:2px;
+    background:linear-gradient(to top,#5c5446 0%,#a89e8b 32%,#e0d7c3 52%,#7d7466 100%);
+    transform-origin:50% 100%;
+  }
+  .rod::after{
+    content:"";
+    position:absolute;
+    top:-2px;
+    left:50%;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    transform:translateX(-50%);
+    background:radial-gradient(circle at 35% 30%,#efe7d5,#6f6656);
+  }
+  .rod-l{ transform:rotate(-33deg); }
+  .rod-r{ transform:rotate(33deg); }
+  .antenna-base{
+    position:absolute;
+    bottom:-3px;
+    left:50%;
+    width:30px;
+    height:12px;
+    transform:translateX(-50%);
+    border-radius:4px 4px 2px 2px;
+    background:linear-gradient(#3a2a1c,#160f0a);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+  }
+
+  /* ===== 电视机 ===== */
+  .tv{
+    position:relative;
+    width:100%;
+  }
+  .cabinet{
+    position:relative;
+    padding:16px 16px 30px;
+    border-radius:20px 20px 8px 8px;
+    background:
+      repeating-linear-gradient(92deg, rgba(0,0,0,.14) 0 1px, rgba(255,255,255,.05) 1px 2px, rgba(0,0,0,0) 2px 7px),
+      repeating-linear-gradient(87deg, rgba(255,255,255,.045) 0 3px, rgba(0,0,0,.09) 3px 9px),
+      linear-gradient(168deg, var(--wood-hi) 0%, var(--wood) 40%, #4a2c17 70%, var(--wood-lo) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.24),
+      inset 0 -3px 0 rgba(0,0,0,.45),
+      0 0 0 1px rgba(0,0,0,.55),
+      0 30px 46px -22px rgba(0,0,0,.9);
+  }
+
+  /* 机箱正面高光，模拟木器漆面 */
+  .cabinet::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    background:linear-gradient(105deg, rgba(255,255,255,.10) 0 18%, rgba(255,255,255,0) 38% 100%);
+  }
+
+  .front{
+    display:grid;
+    grid-template-columns:1fr clamp(92px,25%,158px);
+    gap:clamp(10px,2vw,18px);
+    align-items:stretch;
+  }
+
+  /* 屏幕 */
+  .bezel{
+    padding:clamp(8px,1.6vw,12px);
+    border-radius:14px;
+    background:linear-gradient(158deg,#1d1915,#0a0807 58%,#161210);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,.07),
+      inset 0 7px 16px rgba(0,0,0,.9),
+      inset 0 -1px 0 rgba(255,255,255,.05);
+  }
+
+  .glass{
+    position:relative;
+    aspect-ratio:4/3;
+    border-radius:14px/20px;
+    overflow:hidden;
+    background:#070807;
+    box-shadow:inset 0 0 36px rgba(0,0,0,.92), 0 0 0 1px #000;
+    isolation:isolate;
+  }
+
+  /* 视频（无视频时下方彩条自动兜底显示） */
+  .screen-video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:1;
+    background:#070807;
+  }
+
+  /* 兜底彩条测试信号 */
+  .bars{
+    position:absolute;
+    inset:0;
+    display:flex;
+    z-index:0;
+    filter:saturate(.8) contrast(1.06) brightness(.94);
+  }
+  .bars span{ flex:1; }
+  .bars span:nth-child(1){ background:#ece7d4; }
+  .bars span:nth-child(2){ background:#ddb93a; }
+  .bars span:nth-child(3){ background:#31a5ad; }
+  .bars span:nth-child(4){ background:#469c53; }
+  .bars span:nth-child(5){ background:#a9578d; }
+  .bars span:nth-child(6){ background:#c24534; }
+  .bars span:nth-child(7){ background:#2d4c99; }
+
+  /* 扫描线 + 电子管暗角 */
+  .scan{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    background:
+      repeating-linear-gradient(to bottom, rgba(0,0,0,.20) 0 1px, rgba(0,0,0,0) 1px 4px),
+      radial-gradient(128% 100% at 50% 48%, rgba(0,0,0,0) 52%, rgba(0,0,0,.62) 100%);
+  }
+
+  /* 缓慢滚动的刷新带 */
+  .roll{
+    position:absolute;
+    left:-10%;
+    right:-10%;
+    top:-30%;
+    height:26%;
+    z-index:2;
+    pointer-events:none;
+    background:linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.14), rgba(255,255,255,0));
+    mix-blend-mode:screen;
+    animation:roll 7.5s linear infinite;
+  }
+  @keyframes roll{
+    from{ transform:translateY(0); }
+    to{ transform:translateY(500%); }
+  }
+
+  /* 玻璃反光 */
+  .glare{
+    position:absolute;
+    inset:0;
+    z-index:3;
+    pointer-events:none;
+    background:
+      radial-gradient(58% 40% at 22% 10%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%),
+      linear-gradient(116deg, rgba(255,255,255,.06) 0 16%, rgba(255,255,255,0) 32%);
+  }
+
+  /* 控制面板 */
+  .controls{
+    display:flex;
+    flex-direction:column;
+    gap:clamp(7px,1.4vw,12px);
+    min-width:0;
+  }
+
+  /* 喇叭格栅 */
+  .grille{
+    flex:1 1 auto;
+    min-height:22px;
+    border-radius:8px;
+    padding:8px 10px;
+    background:
+      repeating-linear-gradient(180deg,
+        rgba(255,255,255,.15) 0 1px,
+        #3a322b 1px,
+        #1b1714 5px,
+        #070605 8px 12px) border-box;
+    box-shadow:
+      inset 0 2px 6px rgba(0,0,0,.9),
+      inset 0 -1px 0 rgba(255,255,255,.06),
+      0 1px 0 rgba(255,255,255,.12);
+  }
+
+  /* 调谐刻度 */
+  .tuner{ display:flex; flex-direction:column; gap:5px; }
+  .slot{
+    position:relative;
+    height:16px;
+    border-radius:3px;
+    background:#080706;
+    box-shadow:inset 0 1px 4px rgba(0,0,0,.95), inset 0 -1px 0 rgba(255,255,255,.05);
+  }
+  .tick{
+    position:absolute;
+    top:50%;
+    transform:translate(-50%,-50%);
+    font-family:ui-monospace,"Courier New",monospace;
+    font-size:8px;
+    line-height:1;
+    color:#7b7061;
+    letter-spacing:.02em;
+  }
+  .slot::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 1px, rgba(0,0,0,0) 1px 10px);
+    opacity:.35;
+    border-radius:3px;
+  }
+  .marker{
+    position:absolute;
+    top:-3px;
+    bottom:-3px;
+    left:3%;
+    width:2px;
+    transform:translateX(-1px);
+    background:linear-gradient(to bottom,#ff7a52,var(--red));
+    box-shadow:0 0 6px rgba(200,64,44,.9), 0 0 1px #000;
+    border-radius:1px;
+    transition:left .5s cubic-bezier(.22,1,.36,1);
+    z-index:1;
+  }
+  .tuner-cap{
+    font-family:ui-monospace,"Courier New",monospace;
+    font-size:8px;
+    letter-spacing:.22em;
+    color:#6f6555;
+  }
+
+  /* 频道读数 */
+  .readout{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    padding:4px 7px;
+    border-radius:3px;
+    background:linear-gradient(180deg,#0a0908,#141110);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.9), 0 1px 0 rgba(255,255,255,.07);
+    font-family:ui-monospace,"Courier New",monospace;
+  }
+  .readout .val{
+    font-size:clamp(9px,1.5vw,11px);
+    letter-spacing:.12em;
+    color:var(--amber);
+    text-shadow:0 0 7px rgba(240,164,60,.7);
+    font-variant-numeric:tabular-nums;
+  }
+  .led{
+    width:6px;
+    height:6px;
+    flex:none;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ff8f74,#b6301d 70%);
+    box-shadow:0 0 7px rgba(200,64,44,.85);
+  }
+
+  /* 旋钮 */
+  .knobs{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .knob{
+    position:relative;
+    flex:0 0 auto;
+    width:clamp(22px,4.4vw,30px);
+    height:clamp(22px,4.4vw,30px);
+    aspect-ratio:1;
+    border-radius:50%;
+    background:radial-gradient(circle at 32% 26%,#585046,#2a2520 58%,#12100e);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.22),
+      inset 0 -2px 4px rgba(0,0,0,.8),
+      0 2px 4px rgba(0,0,0,.7);
+  }
+  .knob i{
+    position:absolute;
+    left:50%;
+    top:3px;
+    width:1.5px;
+    height:36%;
+    margin-left:-.75px;
+    background:#d9cfb8;
+    border-radius:1px;
+    transform-origin:50% 0;
+  }
+  .knob:nth-child(1) i{ transform:rotate(28deg); }
+  .knob:nth-child(2) i{ transform:rotate(-54deg); }
+
+  /* 机箱下部铭牌 */
+  .badge{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:7px;
+    display:flex;
+    justify-content:center;
+    gap:clamp(12px,2.6vw,24px);
+    font-size:clamp(8px,1.4vw,10px);
+    color:rgba(14,7,2,.78);
+    text-shadow:0 1px 0 rgba(255,255,255,.26);
+    user-select:none;
+    pointer-events:none;
+  }
+  .badge span{
+    letter-spacing:.46em;
+    padding-left:.46em;
+  }
+
+  /* 机脚 + 落地投影（纯黑背景上的一圈微弱暖光） */
+  .feet{
+    display:flex;
+    justify-content:space-between;
+    padding:0 12%;
+  }
+  .foot{
+    width:clamp(26px,6vw,44px);
+    height:10px;
+    background:linear-gradient(#2a1c12,#100a06);
+    border-radius:0 0 5px 5px;
+  }
+  .floor{
+    position:absolute;
+    left:4%;
+    right:4%;
+    bottom:-16px;
+    height:26px;
+    border-radius:50%;
+    background:radial-gradient(50% 50% at 50% 50%, rgba(120,90,60,.22), rgba(0,0,0,0) 72%);
+    filter:blur(7px);
+    pointer-events:none;
+  }
+
+  /* ===== 进入主站链接 ===== */
+  .links{
+    margin-top:clamp(26px,5vw,50px);
+    display:flex;
+    justify-content:center;
+    width:100%;
+  }
+  .enter-link{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    min-height:44px;
+    padding:6px 4px;
+    font-family:var(--serif);
+    font-size:clamp(15px,1.6vw,17px);
+    letter-spacing:.24em;
+    padding-left:.24em;
+    color:var(--cream);
+    text-decoration:none;
+    border-bottom:1px solid rgba(228,216,187,.2);
+    transition:color .28s ease, border-color .28s ease, gap .28s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .enter-link .arrow{
+    width:15px;
+    height:15px;
+    color:var(--cream-dim);
+    transition:color .28s ease, transform .28s ease;
+  }
+  .enter-link:hover{
+    color:#fff6e6;
+    border-bottom-color:var(--amber);
+    gap:14px;
+  }
+  .enter-link:hover .arrow{
+    color:var(--amber);
+    transform:translate(2px,-2px);
+  }
+  .enter-link:focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  @media (max-width:559px){
+    .tick{ display:none; }
+    .badge span{ letter-spacing:.32em; padding-left:.32em; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .roll{ animation:none; opacity:0; }
+    .marker{ transition:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <!-- ===== 天线 ===== -->
+    <div class="antenna" aria-hidden="true">
+      <span class="rod rod-l"></span>
+      <span class="rod rod-r"></span>
+      <span class="antenna-base"></span>
+    </div>
+
+    <!-- ===== 电视机 ===== -->
+    <div class="tv">
+      <div class="cabinet">
+        <div class="front">
+          <!-- 屏幕 -->
+          <div class="bezel">
+            <div class="glass">
+              <!-- 兜底彩条：视频加载失败时可见 -->
+              <div class="bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <!--
+                电视视频：
+                换成自己的视频，改下面 <source> 的 src（本地 mp4 路径或外链）；
+                想去掉视频、只留彩条，删除整个 <video> 标签即可。
+              -->
+              <video class="screen-video" poster="assets/tv-video.jpg" autoplay muted loop playsinline preload="auto">
+                <source src="assets/tv-video.mp4" type="video/mp4">
+              </video>
+              <div class="roll" aria-hidden="true"></div>
+              <div class="scan" aria-hidden="true"></div>
+              <div class="glare" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- 控制面板 -->
+          <div class="controls">
+            <div class="grille" aria-hidden="true"></div>
+
+            <div class="tuner">
+              <div class="tuner-cap">VHF</div>
+              <div class="slot">
+                <span class="tick" style="left:3%">2</span>
+                <span class="tick" style="left:21.8%">4</span>
+                <span class="tick" style="left:40.6%">6</span>
+                <span class="tick" style="left:59.4%">8</span>
+                <span class="tick" style="left:78.2%">10</span>
+                <span class="tick" style="left:97%">12</span>
+                <span class="marker" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="readout">
+              <span class="val">CH 02</span>
+              <span class="led" aria-hidden="true"></span>
+            </div>
+
+            <div class="knobs" aria-hidden="true">
+              <span class="knob"><i></i></span>
+              <span class="knob"><i></i></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge" aria-hidden="true"><span>WSRSTY</span><span>1983</span></div>
+      </div>
+
+      <div class="feet" aria-hidden="true">
+        <span class="foot"></span>
+        <span class="foot"></span>
+      </div>
+      <div class="floor" aria-hidden="true"></div>
+    </div>
+
+    <!-- 进入主站：把 href 改成主站地址 -->
+    <nav class="links" aria-label="进入主站">
+      <a class="enter-link" href="https://www.example.com">
+        进入主站
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8"/><path d="M9.5 8H16v6.5"/></svg>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>
